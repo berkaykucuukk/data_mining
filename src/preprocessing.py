@@ -9,33 +9,48 @@ RANDOM_STATE = 42
 
 def load_and_split_data(filepath="../data/weatherAUS.csv", test_size=0.20):
     """
-    Veriyi yükler, leakage sütununu (RISK_MM) ve hedefi eksik satırları temizler,
-    kronolojik olarak train ve test setlerine ayırır.
+    Loads the dataset, removes leakage/missing targets, creates row-wise
+    engineered features, and performs a chronological train/test split.
     """
     df = pd.read_csv(filepath)
 
-    # Leakage sütunu varsa sil
+    # Drop leakage column if present
     if "RISK_MM" in df.columns:
         df = df.drop(columns=["RISK_MM"])
 
-    # Hedef değişkeni (RainTomorrow) eksik olan satırları at
+    # Drop rows with missing target
     df = df.dropna(subset=["RainTomorrow"]).copy()
     df["RainTomorrow"] = df["RainTomorrow"].map({"No": 0, "Yes": 1})
 
-    # Kronolojik sıralama ve Month (mevsimsellik) özelliği
-    df["Date"] = pd.to_datetime(df["Date"])
-    df = df.sort_values("Date").reset_index(drop=True)
-    df["Month"] = df["Date"].dt.month.astype(str)  # Kategorik olarak işlensin
+    # Clean invalid cloud values (9 = sky obscured, outside 0-8 okta scale)
+    for col in ["Cloud9am", "Cloud3pm"]:
+        if col in df.columns:
+            df.loc[df[col] == 9, col] = np.nan
 
-    # Kronolojik Train / Test ayrımı (%80 Train, %20 Test)
+    # Chronological sorting
+    df["Date"] = pd.to_datetime(df["Date"])
+    df = df.sort_values(["Date", "Location"]).reset_index(drop=True)
+
+    # Row-wise engineered features (safe before splitting)
+    df["Month_sin"] = np.sin(2 * np.pi * df["Date"].dt.month / 12)
+    df["Month_cos"] = np.cos(2 * np.pi * df["Date"].dt.month / 12)
+    df["TempRange"] = df["MaxTemp"] - df["MinTemp"]
+    df["TempChange"] = df["Temp3pm"] - df["Temp9am"]
+    df["HumidityChange"] = df["Humidity3pm"] - df["Humidity9am"]
+    df["PressureChange"] = df["Pressure3pm"] - df["Pressure9am"]
+    df["LogRainfall"] = np.log1p(df["Rainfall"])
+    df["LogEvaporation"] = np.log1p(df["Evaporation"])
+
+    # Chronological Train / Test split (80% Train, 20% Test)
     split_idx = int(len(df) * (1 - test_size))
     train_df = df.iloc[:split_idx].copy()
     test_df = df.iloc[split_idx:].copy()
 
-    X_train = train_df.drop(columns=["RainTomorrow", "Date"])
+    drop_cols = ["RainTomorrow", "Date", "Rainfall", "Evaporation"]
+    X_train = train_df.drop(columns=drop_cols)
     y_train = train_df["RainTomorrow"]
 
-    X_test = test_df.drop(columns=["RainTomorrow", "Date"])
+    X_test = test_df.drop(columns=drop_cols)
     y_test = test_df["RainTomorrow"]
 
     return X_train, X_test, y_train, y_test, train_df, test_df
@@ -43,14 +58,13 @@ def load_and_split_data(filepath="../data/weatherAUS.csv", test_size=0.20):
 
 def build_preprocessor(X):
     """
-    Sayısal ve kategorik sütunlar için Pipeline içinde çalışacak
-    sızıntısız (leak-free) ön işleme adımlarını döndürür.
+    Returns a leak-free ColumnTransformer for numeric and categorical features.
     """
     numeric_cols = X.select_dtypes(include=["int64", "float64"]).columns.tolist()
-    categorical_cols = X.select_dtypes(include=["object", "category"]).columns.tolist()
+    categorical_cols = X.select_dtypes(include=["object", "string", "category"]).columns.tolist()
 
     numeric_transformer = Pipeline(steps=[
-        ("imputer", SimpleImputer(strategy="median")),
+        ("imputer", SimpleImputer(strategy="median", add_indicator=True)),
         ("scaler", StandardScaler())
     ])
 
