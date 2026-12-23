@@ -43,8 +43,9 @@ def load_and_split_data(filepath="../data/weatherAUS.csv", test_size=0.20):
 
     # Chronological Train / Test split (80% Train, 20% Test)
     split_idx = int(len(df) * (1 - test_size))
-    train_df = df.iloc[:split_idx].copy()
-    test_df = df.iloc[split_idx:].copy()
+    cutoff = df["Date"].iloc[split_idx]  # keep each date entirely on one side
+    train_df = df[df["Date"] < cutoff].copy()
+    test_df = df[df["Date"] >= cutoff].copy()
 
     drop_cols = ["RainTomorrow", "Date", "Rainfall", "Evaporation"]
     X_train = train_df.drop(columns=drop_cols)
