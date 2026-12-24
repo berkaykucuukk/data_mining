@@ -24,7 +24,7 @@ jupyter notebook
 | `SaffetGokayKadik_23040102023_RainInAustralia_FEE308_2_feature_engineering.ipynb` | Cleaning, new features, preprocessing pipeline |
 | `BerkayKucuk_23040102022_RainInAustralia_FEE308_3_feature_selection.ipynb` | Filter, wrapper and embedded methods |
 | `SaffetGokayKadik_23040102023_RainInAustralia_FEE308_4_modeling.ipynb` | Single models and ensembles (training set only) |
-| `BerkayKucuk_23040102022_RainInAustralia_FEE308_5_tuning_and_error_analysis.ipynb` | Hyperparameters, threshold, final test evaluation, error analysis |
+| `BerkayKucuk_23040102022-SaffetGokayKadik_23040102023_RainInAustralia_FEE308_5_tuning_and_error_analysis.ipynb` | Hyperparameters, threshold, final test evaluation, error analysis |
 
 Shared preprocessing is in `src/preprocessing.py`. Figures are saved to `results/`.
 
