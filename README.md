@@ -20,11 +20,11 @@ jupyter notebook
 
 | Notebook | Content |
 |---|---|
-| `01_eda` | Exploratory data analysis |
-| `02_feature_engineering` | Cleaning, new features, preprocessing pipeline |
-| `03_feature_selection` | Filter, wrapper and embedded methods |
-| `04_modeling` | Single models and ensembles (training set only) |
-| `05_tuning_and_error_analysis` | Hyperparameters, threshold, final test evaluation, error analysis |
+| `BerkayKucuk_23040102022_RainInAustralia_FEE308_1_eda.ipynb` | Exploratory data analysis |
+| `SaffetGokayKadik_23040102023_RainInAustralia_FEE308_2_feature_engineering.ipynb` | Cleaning, new features, preprocessing pipeline |
+| `BerkayKucuk_23040102022_RainInAustralia_FEE308_3_feature_selection.ipynb` | Filter, wrapper and embedded methods |
+| `SaffetGokayKadik_23040102023_RainInAustralia_FEE308_4_modeling.ipynb` | Single models and ensembles (training set only) |
+| `BerkayKucuk_23040102022_RainInAustralia_FEE308_5_tuning_and_error_analysis.ipynb` | Hyperparameters, threshold, final test evaluation, error analysis |
 
 Shared preprocessing is in `src/preprocessing.py`. Figures are saved to `results/`.
 
@@ -37,10 +37,10 @@ Dataset licence and citation: CC0 Public Domain.
 - 5-fold `TimeSeriesSplit` on the training set
 - Imputation, scaling and encoding fitted inside a scikit-learn `Pipeline`
 
-## Test results (tuned HistGradientBoosting, threshold 0.60 chosen on training data)
+## Test results (tuned HistGradientBoosting, threshold 0.57 chosen on training data)
 
 | ROC-AUC | PR-AUC | F1 | Precision | Recall |
 |---|---|---|---|---|
-| 0.887 | 0.739 | 0.666 | 0.633 | 0.702 |
+| 0.887 | 0.741 | 0.665 | 0.620 | 0.719 |
 
 A model that always predicts "No" has PR-AUC 0.223 and F1 0.
