@@ -25,8 +25,10 @@ jupyter notebook
 | `BerkayKucuk_23040102022_RainInAustralia_FEE308_3_feature_selection.ipynb` | Filter, wrapper and embedded methods |
 | `SaffetGokayKadik_23040102023_RainInAustralia_FEE308_4_modeling.ipynb` | Single models and ensembles (training set only) |
 | `BerkayKucuk_23040102022-SaffetGokayKadik_23040102023_RainInAustralia_FEE308_5_tuning_and_error_analysis.ipynb` | Hyperparameters, threshold, final test evaluation, error analysis, measurement times |
+| `SaffetGokayKadik_23040102023_RainInAustralia_FEE308_6_l1_path.ipynb` | Individual path: L1 selection (Saffet Gökay Kadık) |
+| `BerkayKucuk_23040102022_RainInAustralia_FEE308_7_mutual_information_path.ipynb` | Individual path: mutual information (Berkay Küçük) |
 
-Shared preprocessing is in `src/preprocessing.py`. Figures are saved to `results/`.
+Shared preprocessing is in `src/preprocessing.py`. The shared folds, metrics and comparison table are in `src/evaluation.py`. Figures are saved to `results/`.
 
 Dataset licence and citation: CC0 Public Domain.
 [1] J. Young, "Rain in Australia," Kaggle. [Online]. Available: https://www.kaggle.com/datasets/jsphyg/weather-dataset-rattle-package

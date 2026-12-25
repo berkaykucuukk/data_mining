@@ -1,16 +1,20 @@
 import pandas as pd
 import numpy as np
 from sklearn.compose import ColumnTransformer
+from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import StandardScaler, OneHotEncoder
 
 RANDOM_STATE = 42
 
+# Shared split of the whole project: "chronological" or "stratified"
+SPLIT = "chronological"
+
 def load_and_split_data(filepath="../data/weatherAUS.csv", test_size=0.20):
     """
     Loads the dataset, removes leakage/missing targets, creates row-wise
-    engineered features, and performs a chronological train/test split.
+    engineered features, and performs the train/test split set in SPLIT.
     """
     df = pd.read_csv(filepath)
 
@@ -41,11 +45,16 @@ def load_and_split_data(filepath="../data/weatherAUS.csv", test_size=0.20):
     df["LogRainfall"] = np.log1p(df["Rainfall"])
     df["LogEvaporation"] = np.log1p(df["Evaporation"])
 
-    # Chronological Train / Test split (80% Train, 20% Test)
-    split_idx = int(len(df) * (1 - test_size))
-    cutoff = df["Date"].iloc[split_idx]  # keep each date entirely on one side
-    train_df = df[df["Date"] < cutoff].copy()
-    test_df = df[df["Date"] >= cutoff].copy()
+    # Train / Test split (80% Train, 20% Test)
+    if SPLIT == "chronological":
+        split_idx = int(len(df) * (1 - test_size))
+        cutoff = df["Date"].iloc[split_idx]  # keep each date entirely on one side
+        train_df = df[df["Date"] < cutoff].copy()
+        test_df = df[df["Date"] >= cutoff].copy()
+    else:
+        train_df, test_df = train_test_split(
+            df, test_size=test_size, stratify=df["RainTomorrow"], random_state=RANDOM_STATE
+        )
 
     drop_cols = ["RainTomorrow", "Date", "Rainfall", "Evaporation"]
     X_train = train_df.drop(columns=drop_cols)
