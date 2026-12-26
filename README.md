@@ -20,11 +20,11 @@ jupyter notebook
 
 | Notebook | Content |
 |---|---|
-| `BerkayKucuk_23040102022_RainInAustralia_FEE308_1_eda.ipynb` | Exploratory data analysis and data dictionary |
-| `SaffetGokayKadik_23040102023_RainInAustralia_FEE308_2_feature_engineering.ipynb` | Cleaning, new features, preprocessing pipeline |
-| `SaffetGokayKadik_23040102023_RainInAustralia_FEE308_3_l1_path.ipynb` | Individual path of Saffet Gökay Kadık: L1 feature selection |
-| `BerkayKucuk_23040102022_RainInAustralia_FEE308_4_mutual_information_path.ipynb` | Individual path of Berkay Küçük: mutual information |
-| `BerkayKucuk_23040102022-SaffetGokayKadik_23040102023_RainInAustralia_FEE308_5_team_comparison_and_final_model.ipynb` | Team table, best model, test result, error analysis, measurement times |
+| `BerkayKucuk_23040102022_RainInAustralia_FEE308_1.ipynb` | Exploratory data analysis and data dictionary |
+| `SaffetGokayKadik_23040102023_RainInAustralia_FEE308_2.ipynb` | Cleaning, new features, preprocessing pipeline |
+| `SaffetGokayKadik_23040102023_RainInAustralia_FEE308_3.ipynb` | Individual path of Saffet Gökay Kadık: L1 feature selection |
+| `BerkayKucuk_23040102022_RainInAustralia_FEE308_4.ipynb` | Individual path of Berkay Küçük: mutual information |
+| `BerkayKucuk_23040102022-SaffetGokayKadik_23040102023_RainInAustralia_FEE308_5.ipynb` | Team table, best model, test result, error analysis, measurement times |
 
 Notebooks 3 and 4 save their results in `results/`, and notebook 5 reads them. Notebooks 3 and 4 can take 20 minutes or more each.
 
