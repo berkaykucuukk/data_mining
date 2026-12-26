@@ -20,13 +20,13 @@ jupyter notebook
 
 | Notebook | Content |
 |---|---|
-| `BerkayKucuk_23040102022_RainInAustralia_FEE308_1_eda.ipynb` | Exploratory data analysis |
+| `BerkayKucuk_23040102022_RainInAustralia_FEE308_1_eda.ipynb` | Exploratory data analysis and data dictionary |
 | `SaffetGokayKadik_23040102023_RainInAustralia_FEE308_2_feature_engineering.ipynb` | Cleaning, new features, preprocessing pipeline |
-| `BerkayKucuk_23040102022_RainInAustralia_FEE308_3_feature_selection.ipynb` | Filter, wrapper and embedded methods |
-| `SaffetGokayKadik_23040102023_RainInAustralia_FEE308_4_modeling.ipynb` | Single models and ensembles (training set only) |
-| `BerkayKucuk_23040102022-SaffetGokayKadik_23040102023_RainInAustralia_FEE308_5_tuning_and_error_analysis.ipynb` | Hyperparameters, threshold, final test evaluation, error analysis, measurement times |
-| `SaffetGokayKadik_23040102023_RainInAustralia_FEE308_6_l1_path.ipynb` | Individual path: L1 selection (Saffet Gökay Kadık) |
-| `BerkayKucuk_23040102022_RainInAustralia_FEE308_7_mutual_information_path.ipynb` | Individual path: mutual information (Berkay Küçük) |
+| `SaffetGokayKadik_23040102023_RainInAustralia_FEE308_3_l1_path.ipynb` | Individual path of Saffet Gökay Kadık: L1 feature selection |
+| `BerkayKucuk_23040102022_RainInAustralia_FEE308_4_mutual_information_path.ipynb` | Individual path of Berkay Küçük: mutual information |
+| `BerkayKucuk_23040102022-SaffetGokayKadik_23040102023_RainInAustralia_FEE308_5_team_comparison_and_final_model.ipynb` | Team table, best model, test result, error analysis, measurement times |
+
+Notebooks 3 and 4 save their results in `results/`, and notebook 5 reads them. Notebooks 3 and 4 can take 20 minutes or more each.
 
 Shared preprocessing is in `src/preprocessing.py`. The shared folds, metrics and comparison table are in `src/evaluation.py`. Figures are saved to `results/`.
 
@@ -39,14 +39,14 @@ Dataset licence and citation: CC0 Public Domain.
 - 5-fold `TimeSeriesSplit` on the training set
 - Imputation, scaling and encoding fitted inside a scikit-learn `Pipeline`
 
-## Test results (tuned HistGradientBoosting, threshold 0.57 chosen on training data)
+## Test results (tuned HistGradientBoosting, threshold 0.58 chosen on training data)
 
 | ROC-AUC | PR-AUC | F1 | Precision | Recall |
 |---|---|---|---|---|
-| 0.887 | 0.741 | 0.665 | 0.620 | 0.719 |
+| 0.887 | 0.739 | 0.665 | 0.622 | 0.714 |
 
 A model that always predicts "No" has PR-AUC 0.223 and F1 0.
 
 ## Important limitation
 
-The 3pm and full-day measurements overlap with the period of `RainTomorrow`. In cross-validation, PR-AUC of the tuned model falls from 0.742 to 0.602 when only measurements known by 9am are used. The results are therefore not the accuracy of a morning forecast. See section 6 of notebook 5.
+The 3pm and full-day measurements overlap with the period of `RainTomorrow`. In cross-validation, PR-AUC of the tuned model falls from 0.742 to 0.602 when only measurements known by 9am are used. The results are therefore not the accuracy of a morning forecast. See section 7 of notebook 5.
